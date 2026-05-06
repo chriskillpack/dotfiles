@@ -4,13 +4,20 @@ alias ...='cd ../..'
 alias gb='git branch'
 alias gd='git diff'
 alias gdc='git diff --cached'
+alias gdw='git diff --word-diff=color --word-diff-regex=.'
 alias gs='git status'
 alias gss='git status --short'
 alias gap='git add --patch'
 alias gco='git checkout'
 alias gcb='git checkout -b'
+alias gcm='git checkout $(git_main_branch)'
 alias gcp='git checkout -p'
 alias gcv='git commit --verbose'
 alias gbr="git for-each-ref --sort=-committerdate refs/head/ --format='%(refname)%09%(committerdate:relative)' | cut -d/ -f3- | column -t -s$'\t'"
+alias gl1='git log --oneline'
 alias gmb='git merge-base main HEAD'
 alias grc='git rebase --continue'
+alias uvr='uv run'
+
+# Load in aliases we don't want in dotfiles
+[[ -f ~/.aliases_local ]] && source ~/.aliases_local
