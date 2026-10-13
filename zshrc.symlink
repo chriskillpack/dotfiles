@@ -2,6 +2,8 @@
 # in this file.
 source $HOME/.aliases
 
+source $HOME/.zsh_functions
+
 # Update the function search path to include Homebrew's zsh folder and our own
 # folder for custom completions.
 fpath=(
@@ -11,8 +13,17 @@ fpath=(
 )
 
 # Specify that the first time compinit is referenced it should be loaded from fpath
-# and then executed. See https://unix.stackexchange.com/a/33898
-autoload -Uz compinit && compinit
+# and then executed. See https://unix.stackexchange.com/a/33898. I further modified
+# this based on https://mijndertstuij.nl/posts/life-is-too-short-for-a-slow-terminal/
+# to only do security audits once every 24 hours, rather than every shell start.
+autoload -Uz compinit
+if [[ -n ~/.zcompdump(#qNmh-24) ]]; then
+    # The -C flag bypasses both the check for rebuilding the dump file and the usual
+    # call to compaudit
+    compinit -C
+else
+    compinit
+fi
 
 setopt HIST_FIND_NO_DUPS # do not display previously found command
 setopt HIST_IGNORE_DUPS  # do not save duplicate of prior command
@@ -61,3 +72,12 @@ source <(fzf --zsh)
 
 # Let's go startship!
 eval "$(starship init zsh)"
+
+# Lazily load nvm as described in https://mijndertstuij.nl/posts/life-is-too-short-for-a-slow-terminal/
+export NVM_DIR="$HOME/.nvm"
+nvm() {
+    unset -f nvm
+    [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh" --no-use  # --no-use so it doesn't resolve a node version either
+    [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
+    nvm "$@"
+}
