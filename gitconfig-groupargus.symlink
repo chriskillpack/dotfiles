@@ -2,3 +2,8 @@
     email = chris.killpack@groupargus.com
 [url "ssh://git@github.com/groupargus"]
 	insteadOf = https://github.com/groupargus
+[filter "lfs"]
+    clean = git-lfs clean -- %f
+    smudge = git-lfs smudge -- %f
+    process = git-lfs filter-process
+    required = true
