@@ -40,11 +40,24 @@ zstyle ':completion:*' menu select
 export GOBIN=$HOME/.local/bin
 
 # git_main_branch returns the main branch for the current repo. This is usually main
-# or historically master. For repos created locally this can fail, fix with
-#   git remote set-head origin --auto
+# or historically master. Uses origin's default branch if known, otherwise looks for
+# a local main or master.
 function git_main_branch() {
-    def=`git symbolic-ref refs/remotes/origin/HEAD | sed 's@^refs/remotes/origin/@@'`
-    echo $def
+    local ref branch
+    if ref=$(git symbolic-ref --quiet refs/remotes/origin/HEAD); then
+        echo "${ref#refs/remotes/origin/}"
+        return
+    fi
+
+    for branch in main master; do
+        if git show-ref --verify --quiet "refs/heads/$branch"; then
+            echo "$branch"
+            return
+        fi
+    done
+
+    echo "git_main_branch: not found, try: git remote set-head origin --auto" >&2
+    return 1
 }
 
 # hexfiend convenience
