@@ -47,7 +47,7 @@ link_file () {
     then
 
       local currentSrc
-      currentSrc="$(readlink "$dst")"
+      currentSrc="$(readlink "$dst" || true)"
 
       if [ "$currentSrc" == "$src" ]
       then
