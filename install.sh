@@ -136,15 +136,31 @@ install_binfiles () {
     done
 }
 
+install_zed () {
+    info 'installing zed config'
+
+    local overwrite_all=false backup_all=false skip_all=false
+
+    mkdir -p ~/.config/zed
+    link_file "$PWD/zed/settings.json" ~/.config/zed/settings.json
+}
+
+install_ghostty () {
+    info 'installing ghostty config'
+
+    local overwrite_all=false backup_all=false skip_all=false
+
+    mkdir -p ~/.config/ghostty
+    link_file "$PWD/ghostty/config" ~/.config/ghostty/config
+}
+
 install_dotfiles
 
 # Zed editor config
-mkdir -p ~/.config/zed
-ln -sf "$PWD/zed/settings.json" ~/.config/zed/settings.json
+install_zed
 
 # Ghostty
-mkdir -p ~/.config/ghostty
-ln -sf "$PWD/ghostty/config" ~/.config/ghostty/config
+install_ghostty
 
 # local bin utilities
 install_binfiles
