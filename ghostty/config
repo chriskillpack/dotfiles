@@ -1,4 +1,5 @@
-copy-on-select = true
+# Selections get copied to primary (selection) buffer
+copy-on-select = primary
 clipboard-trim-trailing-spaces=true
 
 window-save-state = always
