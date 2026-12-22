@@ -11,7 +11,8 @@
 	fixup = "!f() { TARGET=$(git rev-parse "$1"); git commit --fixup=$TARGET ${@:2} && EDITOR=true git rebase -i --autostash --autosquash $TARGET^; }; f"
 	# Switch to a branch, creating it if necessary
 	go = "!f() { git checkout -b \"$1\" 2> /dev/null || git checkout \"$1\"; }; f"
-	lg = log --all --graph --abbrev-commit --date=relative --pretty=format:'%C(bold blue)%h - %C(reset)%C(green)(%ar)%C(reset) - %s %C(dim)- %an%C(reset)%C(yellow)%d'
+	lg = log --all --graph --format='%C(bold blue)%h%Creset - %C(green)(%ar)%Creset - %s %C(dim)- %an%Creset%C(auto)%d'
+
 	# Amend HEAD without prompting
 	nit = commit --amend --no-edit
 	up = pull --rebase --autostash
