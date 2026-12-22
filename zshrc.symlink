@@ -2,7 +2,7 @@
 # in this file.
 source $HOME/.aliases
 
-source $HOME/.zsh_functions
+[[ -f $HOME/.zsh_functions ]] && source $HOME/.zsh_functions
 
 # Update the function search path to include Homebrew's zsh folder and our own
 # folder for custom completions.
