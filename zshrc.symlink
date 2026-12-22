@@ -67,6 +67,18 @@ function mkcd() {
     cd "$1"
 }
 
+# Run Django's manage.py via uv in development mode (checks ./ and ./src/)
+function uvm() {
+  if [[ -f "manage.py" ]]; then
+    APP_ENV=development uv run python manage.py "$@"
+  elif [[ -f "src/manage.py" ]]; then
+    APP_ENV=development uv run python src/manage.py "$@"
+  else
+    echo "Error: manage.py not found in ./ or ./src/" >&2
+    return 1
+  fi
+}
+
 # fzf shell integration
 source <(fzf --zsh)
 

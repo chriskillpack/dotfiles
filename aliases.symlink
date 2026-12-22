@@ -13,8 +13,10 @@ alias gcb='git checkout -b'
 alias gcm='git checkout $(git_main_branch)'
 alias gcp='git checkout -p'
 alias gcv='git commit --verbose'
-alias gbr="git for-each-ref --sort=-committerdate refs/head/ --format='%(refname)%09%(committerdate:relative)' | cut -d/ -f3- | column -t -s$'\t'"
+alias gbr="git for-each-ref --sort=-committerdate refs/heads --format='%(align:left,70)%(refname:short)%(end) %(committerdate:relative)'"
+alias gfpa='git fetch --prune origin'
 alias gl1='git log --oneline'
+alias glg='git lg'
 alias gmb='git merge-base main HEAD'
 alias grc='git rebase --continue'
 alias uvr='uv run'
